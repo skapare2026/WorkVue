@@ -1,0 +1,2 @@
+REVOKE INSERT, DELETE ON public.company_invitations FROM authenticated;
+COMMENT ON TABLE public.company_invitations IS 'Company invitations: authenticated mutations only through authorized lifecycle RPCs; hash-only token storage, 48-hour new links, and retained revocation history.';

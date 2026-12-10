@@ -1,0 +1,1 @@
+alter table public.leave_policies alter column expiry set default 'month';

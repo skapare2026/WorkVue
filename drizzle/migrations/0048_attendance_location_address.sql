@@ -1,0 +1,1 @@
+ALTER TABLE public.attendance_location_events ADD COLUMN location_address text;

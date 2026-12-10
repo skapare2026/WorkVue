@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="workvue_navy">#102D43</color>
+    <color name="colorPrimary">#102D43</color>
+    <color name="colorPrimaryDark">#102D43</color>
+    <color name="colorAccent">#008C82</color>
+</resources>

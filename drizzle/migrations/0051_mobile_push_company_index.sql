@@ -1,0 +1,1 @@
+create index mobile_push_devices_company_idx on public.mobile_push_devices(company_id);

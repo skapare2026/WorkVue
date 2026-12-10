@@ -1,0 +1,7 @@
+ALTER TABLE public.gps_devices ADD COLUMN IF NOT EXISTS device_os text NOT NULL DEFAULT 'android' CHECK(device_os IN ('android','ios'));
+COMMENT ON COLUMN public.gps_devices.platform IS 'DEPRECATED: replaced by device_os for cross-platform support; retained for older clients';
+ALTER TABLE public.gps_settings ALTER COLUMN enabled SET DEFAULT false, ALTER COLUMN interval_minutes SET DEFAULT 3;
+UPDATE public.gps_settings SET enabled=true,interval_minutes=3 WHERE company_id='a0000000-0000-4000-8000-000000000001';
+CREATE OR REPLACE FUNCTION public.register_mobile_device(_installation uuid,_name text,_platform text) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE r jsonb; d public.gps_devices; BEGIN IF _platform NOT IN ('android','ios') THEN RAISE EXCEPTION 'Android or iOS device required'; END IF; r:=public.register_gps_device(_installation,_name); SELECT * INTO d FROM public.gps_devices WHERE id=(r->>'id')::uuid; IF d.device_os<>_platform AND d.registered_at<now()-interval '1 minute' THEN RAISE EXCEPTION 'Registered device operating system cannot change'; END IF; UPDATE public.gps_devices SET device_os=_platform WHERE id=d.id RETURNING * INTO d; RETURN to_jsonb(d); END $$;
+REVOKE ALL ON FUNCTION public.register_mobile_device(uuid,text,text) FROM public,anon;
+GRANT EXECUTE ON FUNCTION public.register_mobile_device(uuid,text,text) TO authenticated;

@@ -1,0 +1,2 @@
+ALTER TABLE public.companies DROP CONSTRAINT IF EXISTS companies_status_chk;
+ALTER TABLE public.companies ADD CONSTRAINT companies_status_chk CHECK (status = ANY (ARRAY['active','trial','pending','expired','suspended','cancelled','archived']));

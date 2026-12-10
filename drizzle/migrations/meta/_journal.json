@@ -1,0 +1,384 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795601901237,
+      "tag": "0000_phase1_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795602451377,
+      "tag": "0001_phase2_attendance_lop",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795605815744,
+      "tag": "0002_employee_account_linking",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795605892914,
+      "tag": "0003_phase3_leave_credits",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795605943886,
+      "tag": "0004_leave_expiry_default_month",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795607382276,
+      "tag": "0005_saas_demo_leads",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795607639169,
+      "tag": "0006_multi_tenant_super_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795607875884,
+      "tag": "0007_claims_cashbook_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795607933344,
+      "tag": "0008_subscription_plans_entitlements",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795607967782,
+      "tag": "0009_storage_policies_claims_logos",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795608184290,
+      "tag": "0010_company_invitations",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795608249769,
+      "tag": "0011_billing_cycle_quarterly",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795617753582,
+      "tag": "0012_gps_tracking",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795618718960,
+      "tag": "0013_security_self_approval_and_lookups",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795622093975,
+      "tag": "0014_customer_registration_and_login",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795623855353,
+      "tag": "0015_block_self_dealing_and_unverified_invites",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795661501860,
+      "tag": "0016_native_gps_devices_and_offline_sync",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795661555913,
+      "tag": "0017_gps_punch_bounds_and_authorized_roster",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795661820289,
+      "tag": "0018_cross_platform_mobile_gps",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795661917418,
+      "tag": "0019_iphone_location_session_source",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795662016270,
+      "tag": "0020_preserve_gps_checkout_and_device_binding",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795672397771,
+      "tag": "0021_secure_auto_link_and_entitlement",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1795679773955,
+      "tag": "0022_isolated_interactive_demo_workspaces",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1795682963676,
+      "tag": "0023_universal_public_pricing_and_quotations",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1795758568091,
+      "tag": "0024_stop_default_company_assignment",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1795758763056,
+      "tag": "0025_company_domain_registry",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795764367050,
+      "tag": "0026_block_self_employee_status_change",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1795771463864,
+      "tag": "0027_organization_slug_and_backup",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1795774224659,
+      "tag": "0028_entitlement_reads_and_role_helper_scoping",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1795784897958,
+      "tag": "0029_entitlement_reads_attendance_gps_cashbook",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796120924909,
+      "tag": "0030_employee_ids_per_company",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796121371670,
+      "tag": "0031_company_lifecycle_archive_delete",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796121533298,
+      "tag": "0032_allow_archived_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796200106425,
+      "tag": "0033_secure_company_invitation_lifecycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796200207797,
+      "tag": "0034_restrict_invitation_writes_to_authorized_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796275629617,
+      "tag": "0035_legal_compliance_framework",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796275722646,
+      "tag": "0036_compliance_guards_and_draft_versions",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796275980055,
+      "tag": "0037_compliance_security_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796276849192,
+      "tag": "0038_compliance_active_workspace_and_export_authorization",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796276914710,
+      "tag": "0039_prevent_forged_export_approvals",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796277406174,
+      "tag": "0040_restrict_raw_legal_identity_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796769767840,
+      "tag": "0041_repair_workspace_resolution_and_provisioning",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796771455166,
+      "tag": "0042_administrator_mfa_enforcement",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796772583488,
+      "tag": "0043_entitlement_and_suspension_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796799027786,
+      "tag": "0044_optional_mfa_organization_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1796799227966,
+      "tag": "0045_organization_mfa_rpc_enforcement",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1796800533854,
+      "tag": "0046_geofence_offices_assignments_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796800585429,
+      "tag": "0047_geofence_backend_punch_validation",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1796801769843,
+      "tag": "0048_attendance_location_address",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1796815176705,
+      "tag": "0049_suspended_company_access_and_lop_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1796824379550,
+      "tag": "0050_mobile_push_registration",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1796824399245,
+      "tag": "0051_mobile_push_company_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1796876943928,
+      "tag": "0052_location_exception_ai_summary",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1796923952819,
+      "tag": "0053_self_benefit_and_suspension_guards",
+      "breakpoints": true
+    }
+  ]
+}

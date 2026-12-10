@@ -1,0 +1,1 @@
+alter table public.attendance_location_events add column if not exists ai_summary text check (ai_summary is null or length(ai_summary) <= 200);

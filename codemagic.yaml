@@ -1,0 +1,56 @@
+workflows:
+  android-debug:
+    name: WORKVUE Android internal testing
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      node: 22
+      java: 21
+      groups:
+        - workvue_firebase
+      vars:
+        WORKVUE_VERSION_NAME: "1.0"
+    scripts:
+      - name: Install locked dependencies
+        script: |
+          npm install -g bun@1.3.10
+          bun install --frozen-lockfile
+      - name: Validate Firebase, build hosted app and synchronize native shell
+        script: |
+          node --test scripts/validate-android-firebase.test.mjs scripts/cloud-android.test.mjs
+          bash scripts/cloud-android.sh prepare
+      - name: Compile internal APK and run native tests
+        script: bash scripts/cloud-android.sh debug
+    artifacts:
+      - android/app/build/outputs/apk/debug/*.apk
+      - android/app/build/reports/tests/testDebugUnitTest/**
+      - android/app/build/outputs/logs/**
+  android-release:
+    name: WORKVUE Android signed APK and AAB
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      node: 22
+      java: 21
+      android_signing:
+        - workvue_upload_key
+      groups:
+        - workvue_firebase
+      vars:
+        WORKVUE_VERSION_NAME: "1.0"
+    scripts:
+      - name: Install locked dependencies
+        script: |
+          npm install -g bun@1.3.10
+          bun install --frozen-lockfile
+      - name: Validate Firebase, build hosted app and synchronize native shell
+        script: |
+          node --test scripts/validate-android-firebase.test.mjs scripts/cloud-android.test.mjs
+          bash scripts/cloud-android.sh prepare
+      - name: Compile and verify signed release files
+        script: bash scripts/cloud-android.sh release
+    artifacts:
+      - android/app/build/outputs/apk/release/*.apk
+      - android/app/build/outputs/bundle/release/*.aab
+      - android/app/build/reports/tests/testDebugUnitTest/**
+      - android/app/build/outputs/logs/**

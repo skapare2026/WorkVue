@@ -18,6 +18,8 @@ function Settings() {
   const st = useHR();
   const company = useCompany().data;
   const me = useMyRoles();
+  if (me.loading) return <Panel title="Settings"><p className="text-sm text-muted-foreground">Verifying HR access…</p></Panel>;
+  if (!me.isHR) return <Panel title="HR Admin access required"><p className="text-sm text-muted-foreground">Employee accounts cannot open organization administration. Use Employee Self-Service for your own attendance, leave, claims, cash book and notifications.</p></Panel>;
   return (
     <div className="space-y-5">
       <PageHeader title="Settings" desc={`${company?.name ?? "Your Organization"} · organization workspace`} />

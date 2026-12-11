@@ -1,4 +1,4 @@
-import { classifyFcmResponse, PUSH_PATH, type PushCategory } from "./push-rules";
+import { activePushRecipients, classifyFcmResponse, PUSH_PATH, type PushCategory } from "./push-rules";
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/firebase_messaging";
 
@@ -24,11 +24,18 @@ export async function sendCompanyPush(input: {
   const { data: members, error: mErr } = await rq;
   if (mErr) throw new Error("Could not load recipients");
   const memberIds = [...new Set((members ?? []).map((m) => m.user_id))];
-  const summary: PushSummary = { recipients: memberIds.length, devices: 0, sent: 0, removed: 0, failed: 0 };
-
+  const activeMemberIds: string[] = [];
   for (let i = 0; i < memberIds.length; i += 200) {
+    const chunk = memberIds.slice(i, i + 200);
+    const { data: disabled, error: disabledError } = await db.from("employees").select("user_id").eq("company_id", input.companyId).not("ess_access_disabled_at", "is", null).in("user_id", chunk);
+    if (disabledError) throw new Error("Could not verify recipient access");
+    activeMemberIds.push(...activePushRecipients(chunk, (disabled ?? []).flatMap((e) => e.user_id ? [e.user_id] : [])));
+  }
+  const summary: PushSummary = { recipients: activeMemberIds.length, devices: 0, sent: 0, removed: 0, failed: 0 };
+
+  for (let i = 0; i < activeMemberIds.length; i += 200) {
     const { data: devices, error } = await db.from("mobile_push_devices").select("token")
-      .eq("company_id", input.companyId).in("user_id", memberIds.slice(i, i + 200));
+      .eq("company_id", input.companyId).in("user_id", activeMemberIds.slice(i, i + 200));
     if (error) throw new Error("Could not load devices");
     for (const d of devices ?? []) {
       summary.devices++;

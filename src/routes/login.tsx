@@ -11,6 +11,7 @@ import { DemoLoginCards } from "@/components/demo-login-cards";
 import { Notice } from "@/components/kit";
 import { useHostTenant } from "@/hooks/use-host-tenant";
 import { WORKSPACE_SUPPORT_EMAIL } from "@/lib/tenant-host";
+import { finishPostSignIn } from "@/lib/auth-flow";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [{ title: "Customer login — WORKVUE" }, { name: "description", content: "Sign in to your company's WORKVUE workspace with your company code." }, { property: "og:title", content: "Customer login — WORKVUE" }, { property: "og:description", content: "Secure sign-in for WORKVUE customers." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -37,6 +38,8 @@ function CustomerLogin() {
     try {
       const { error } = await supabase.auth.signInWithPassword({ email: f.email.trim(), password: f.password });
       if (error) throw new Error("Email or password is incorrect.");
+      const destination = await finishPostSignIn();
+      if (destination === "/accept-invite") { navigate({ to: destination }); return; }
       if (hostCo?.company_id) {
         // Subdomain login: the account must belong to this exact organization.
         const { data: u } = await supabase.auth.getUser();
@@ -46,7 +49,7 @@ function CustomerLogin() {
       const { data: res, error: chk } = await supabase.rpc("check_company_login", { _code: hostCo?.company_code ?? f.code });
       if (chk || res !== "ok") { await supabase.auth.signOut(); throw new Error(MESSAGES[res as string] ?? "Sign-in could not be verified."); }
       if (remember) localStorage.removeItem("wv-no-remember"); else { localStorage.setItem("wv-no-remember", "1"); sessionStorage.setItem("wv-alive", "1"); }
-      navigate({ to: "/dashboard" });
+      navigate({ to: destination });
     } catch (err) { toast.error(err instanceof Error ? err.message : "Sign-in failed"); } finally { setBusy(false); }
   }
 

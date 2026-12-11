@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canSendPush, classifyFcmResponse, PUSH_PATH, PUSH_CATEGORIES } from "@/lib/push-rules";
+import { activePushRecipients, canSendPush, classifyFcmResponse, PUSH_PATH, PUSH_CATEGORIES } from "@/lib/push-rules";
 import { nativeNotificationPath } from "@/lib/native-mobile";
 
 describe("push sending rules", () => {
@@ -20,6 +20,10 @@ describe("push sending rules", () => {
     expect(classifyFcmResponse(400, '"INVALID_ARGUMENT" registration token')).toBe("stale");
     expect(classifyFcmResponse(429, "")).toBe("retryable");
     expect(classifyFcmResponse(403, "PERMISSION_DENIED")).toBe("failed");
+  });
+  it("deactivated employees are excluded without dropping active recipients", () => {
+    expect(activePushRecipients(["employee-1", "employee-2", "hr-1"], ["employee-2"])).toEqual(["employee-1", "hr-1"]);
+    expect(activePushRecipients(["employee-2"], ["employee-2"])).toEqual([]);
   });
   it("every tap target is an allowed app screen", () => {
     for (const p of Object.values(PUSH_PATH)) expect(nativeNotificationPath(p)).toBe(p);

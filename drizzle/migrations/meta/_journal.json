@@ -379,6 +379,34 @@
       "when": 1796923952819,
       "tag": "0053_self_benefit_and_suspension_guards",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1796928046005,
+      "tag": "0054_suspension_guards_attendance_leave_lop",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1796999786476,
+      "tag": "0055_employee_ess_access_and_invitation_linking",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1797000071413,
+      "tag": "0056_allow_authorized_invitation_employee_link",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1797000382768,
+      "tag": "0057_harden_ess_profile_and_invitation_matching",
+      "breakpoints": true
     }
   ]
 }

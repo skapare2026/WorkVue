@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthCard } from "@/components/auth-card";
+import { finishPostSignIn } from "@/lib/auth-flow";
 
+const RECOVERY_FLAG = "wv-password-recovery";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({ meta: [{ title: "Set a new password — WORKVUE" }, { name: "description", content: "Choose a new password for your WORKVUE account." }, { property: "og:title", content: "Set a new password — WORKVUE" }, { property: "og:description", content: "Reset your WORKVUE password." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: Reset,
@@ -16,8 +18,9 @@ function Reset() {
   const navigate = useNavigate();
   const [ready, setReady] = useState(false); const [pw, setPw] = useState(""); const [pw2, setPw2] = useState(""); const [busy, setBusy] = useState(false);
   useEffect(() => {
-    if (window.location.hash.includes("type=recovery")) setReady(true);
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((ev) => { if (ev === "PASSWORD_RECOVERY") setReady(true); });
+    const recovery = () => { sessionStorage.setItem(RECOVERY_FLAG, "1"); setReady(true); };
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((ev) => { if (ev === "PASSWORD_RECOVERY") recovery(); });
+    if (window.location.hash.includes("type=recovery") || sessionStorage.getItem(RECOVERY_FLAG) === "1") recovery();
     return () => subscription.unsubscribe();
   }, []);
   const submit = async (e: React.FormEvent) => {
@@ -25,10 +28,13 @@ function Reset() {
     if (pw.length < 8) { toast.error("Use at least 8 characters"); return; }
     if (pw !== pw2) { toast.error("Passwords do not match"); return; }
     setBusy(true);
-    const { error } = await supabase.auth.updateUser({ password: pw });
-    setBusy(false);
-    if (error) { toast.error(error.message); return; }
-    toast.success("Password updated"); navigate({ to: "/dashboard" });
+    try {
+      const { error } = await supabase.auth.updateUser({ password: pw });
+      if (error) { toast.error(error.message); return; }
+      sessionStorage.removeItem(RECOVERY_FLAG);
+      toast.success("Password updated"); navigate({ to: await finishPostSignIn() });
+    } catch (error) { toast.error(error instanceof Error ? error.message : "Password updated, but your destination could not be resolved"); }
+    finally { setBusy(false); }
   };
   return (
     <AuthCard title="Set a new password">

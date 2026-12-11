@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { BrandCrest } from "@/components/brand-crest";
 import { DemoLoginCards } from "@/components/demo-login-cards";
 import { workspaceAvailable, workspaceIssue, type WorkspaceResolution } from "@/lib/tenant-host";
+import { finishPostSignIn } from "@/lib/auth-flow";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [
@@ -40,13 +41,12 @@ function AuthPage() {
       if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        if (sessionStorage.getItem("skapare-invite")) navigate({ to: "/accept-invite" }); else navigate({ to: "/dashboard" });
+        navigate({ to: await finishPostSignIn() });
       } else {
         const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: sessionStorage.getItem("skapare-invite") ? `${window.location.origin}/accept-invite?token=${sessionStorage.getItem("skapare-invite")}` : window.location.origin } });
         if (error) throw error;
-        if (data.session) {
-          if (sessionStorage.getItem("skapare-invite")) navigate({ to: "/accept-invite" }); else navigate({ to: "/dashboard" });
-        } else { toast.success("Account created. Check your email to confirm, then sign in."); setMode("signin"); }
+        if (data.session) navigate({ to: await finishPostSignIn() });
+        else { toast.success("Account created. Check your email to confirm, then sign in."); setMode("signin"); }
       }
     } catch (err) { toast.error(err instanceof Error ? err.message : "Sign-in failed"); }
     finally { setBusy(false); }
@@ -58,7 +58,7 @@ function AuthPage() {
     if (result.error) { toast.error(result.error.message ?? "Sign-in failed"); setBusy(false); return; }
     if (result.redirected) return;
     setBusy(false);
-    if (sessionStorage.getItem("skapare-invite")) navigate({ to: "/accept-invite" }); else navigate({ to: "/dashboard" });
+    navigate({ to: await finishPostSignIn() });
   }
 
   return (
@@ -72,7 +72,7 @@ function AuthPage() {
             <p className="mt-1 text-sm text-muted-foreground">Use your work email and password. Company-code login is also available.</p>
             <form onSubmit={handleEmail} className="mt-6 space-y-4">
               <div className="space-y-1.5"><Label htmlFor="email">Work email</Label><Input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" /></div>
-              <div className="space-y-1.5"><div className="flex items-center justify-between"><Label htmlFor="password">Password</Label><Link to="/forgot-password" className="text-xs font-medium text-primary hover:underline">Forgot password?</Link></div><Input id="password" type="password" required minLength={6} autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+              <div className="space-y-1.5"><div className="flex items-center justify-between"><Label htmlFor="password">Password</Label><Link to="/forgot-password" className="text-xs font-medium text-primary hover:underline">Forgot password?</Link></div><Input id="password" type="password" required minLength={8} autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
               <Button type="submit" className="w-full" disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : <Lock />}{mode === "signin" ? "Sign In" : "Create account"}</Button>
             </form>
             <Button asChild variant="outline" className="mt-3 w-full"><Link to="/login">Use company code login</Link></Button>

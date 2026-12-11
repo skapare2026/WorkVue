@@ -7,6 +7,7 @@ export function invitationStatus(invite: InvitationState, now = Date.now()): "Pe
 export function invitationError(error: unknown): string {
   const message = error && typeof error === "object" && "message" in error ? String(error.message) : "";
   if (/active invitation already exists/i.test(message)) return "An active invitation already exists for this email and role. Copy or regenerate that invitation instead.";
+  if (/deactivated|Reactivate ESS/i.test(message)) return "ESS access is deactivated. Reactivate it before creating or accepting an invitation.";
   if (/another company/i.test(message)) return "This account already belongs to another company. Contact your administrator; no account access was changed.";
   if (/invited email/i.test(message)) return "Please sign in using the email address that received the invitation.";
   if (/confirm your email/i.test(message)) return "Verify your email address before accepting this invitation.";

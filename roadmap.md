@@ -1,6 +1,22 @@
 # Roadmap
+## Codemagic failed debug build (Dec 11 2026)
+- [x] Diagnose build 6b1bdaf9dbc5e1154478a711; preparation tests passed, GOOGLE_SERVICES_JSON_BASE64 absent; no APK produced
+- [x] Inspect root workflow, Firebase validator, Capacitor/Android versions and GitHub main configuration; confirm Base64 JSON variable and exact setup fields
+- [ ] Configure Secret GOOGLE_SERVICES_JSON_BASE64 in workvue_firebase — blocked: owner must supply Android google-services.json for workvue-68bd6 / com.skapare.workvue; no new build until configured
+- [x] Build 6b1be168936a4aacd3744e8b (#5, on 30449a7) failed: GOOGLE_SERVICES_JSON did not reach the build machine (exists in group, but value empty or not delivered); added presence/empty diagnostic, GitHub main 5429c6c
+- [x] Owner re-saved GOOGLE_SERVICES_JSON; build #8 validated Firebase (12 tests) then failed: sdkmanager not on PATH (exit 127)
+- [x] Add Java/Node/Android SDK preflight that finds sdkmanager in cmdline-tools, installs only missing SDK packages, persists SDK paths via CM_ENV; sync to GitHub main
+- [x] Build #9 (6b1c008e8d588fe5729811fb, 0b6f096) succeeded: preflight, Firebase, unit tests, assembleDebug; app-debug.apk 10,626,023 bytes, SHA-256 3170410e…c722, versionCode 1009
+- [ ] Install on a real phone and run the device test sheet — blocked: owner device testing
 ## Employee Self-Service account mapping (Dec 10 2026)
 - [ ] Diagnose why signed-in employees see "not linked"; HR account mapping, ESS invitations/status, admin self-profile, tests
+## Complete Employee Self-Service access (Dec 11 2026)
+- [x] Audit and repair email/password login, organization resolution, invitation employee linking, ESS redirect and password-reset destination
+- [x] Add HR ESS Access Management for invitation resend and activation/deactivation; deactivation blocks data access while preserving employee/payroll records
+- [x] Add employee-only mobile ESS navigation, notification access and real native GPS hardware/service capability reporting
+- [x] Verify invitation linking, immediate deactivation/reactivation, HR-only controls, cross-company denial and no duplicate membership with disposable real-backend accounts and signed-in browser flows
+- [ ] Verify a real delivered invitation/reset email — blocked: temporary example.com accounts are rejected by the email provider; needs a deliverable test mailbox
+- [ ] Build the revised Android APK and verify on a physical device — native GPS capability code changed; hosted ESS changes also require owner-approved publish before device verification
 ## Native iOS (Dec 10 2026)
 - [x] Generate iOS shell; Swift Keychain session, Core Location background tracking, FCM token exchange, camera/location permissions
 - [ ] Compile in Xcode, add Firebase SDK + GoogleService-Info.plist (workvue-68bd6), APNs key, signing, iPhone testing — blocked: Mac, Apple account, device

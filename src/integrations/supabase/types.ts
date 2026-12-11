@@ -2178,6 +2178,9 @@ export type Database = {
           designation: string
           email: string
           employment_type: string
+          ess_access_disabled_at: string | null
+          ess_access_updated_at: string | null
+          ess_access_updated_by: string | null
           id: string
           joining_date: string
           location: string
@@ -2197,6 +2200,9 @@ export type Database = {
           designation: string
           email: string
           employment_type?: string
+          ess_access_disabled_at?: string | null
+          ess_access_updated_at?: string | null
+          ess_access_updated_by?: string | null
           id: string
           joining_date: string
           location: string
@@ -2215,6 +2221,9 @@ export type Database = {
           designation?: string
           email?: string
           employment_type?: string
+          ess_access_disabled_at?: string | null
+          ess_access_updated_at?: string | null
+          ess_access_updated_by?: string | null
           id?: string
           joining_date?: string
           location?: string
@@ -3732,6 +3741,8 @@ export type Database = {
       }
       my_company_status: { Args: Record<PropertyKey, never>; Returns: Json }
       my_employee_id: { Args: Record<PropertyKey, never>; Returns: string }
+      my_employee_profile: { Args: Record<PropertyKey, never>; Returns: Json }
+      my_ess_access: { Args: Record<PropertyKey, never>; Returns: Json }
       my_mfa_requirement: { Args: Record<PropertyKey, never>; Returns: Json }
       next_employee_id: { Args: Record<PropertyKey, never>; Returns: string }
       platform_delete_company: { Args: { _company: string }; Returns: Json }
@@ -3796,6 +3807,10 @@ export type Database = {
         Returns: boolean
       }
       seed_demo_workspace: { Args: { _ws: string }; Returns: undefined }
+      set_employee_ess_access: {
+        Args: { _employee_id: string; _enabled: boolean }
+        Returns: undefined
+      }
       set_employee_mfa_required: { Args: { _on: boolean }; Returns: boolean }
       set_organization_mfa_required: {
         Args: { _on: boolean }

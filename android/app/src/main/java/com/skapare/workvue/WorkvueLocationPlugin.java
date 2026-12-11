@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.location.LocationManager;
 import android.os.Build;
 import android.provider.Settings;
 import android.net.Uri;
@@ -25,7 +26,11 @@ public class WorkvueLocationPlugin extends Plugin {
             if (id == null) { id = UUID.randomUUID().toString(); vault.set("installation.id", id); }
             boolean fine = granted(Manifest.permission.ACCESS_FINE_LOCATION);
             boolean background = Build.VERSION.SDK_INT < 29 || granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION);
+            LocationManager locations = (LocationManager) getContext().getSystemService(android.content.Context.LOCATION_SERVICE);
+            boolean gpsHardware = getContext().getPackageManager().hasSystemFeature(PackageManager.FEATURE_LOCATION_GPS);
+            boolean locationEnabled = locations != null && (Build.VERSION.SDK_INT >= 28 ? locations.isLocationEnabled() : locations.isProviderEnabled(LocationManager.GPS_PROVIDER) || locations.isProviderEnabled(LocationManager.NETWORK_PROVIDER));
             JSObject out = new JSObject(); out.put("installationId", id); out.put("deviceName", Build.MANUFACTURER + " " + Build.MODEL);
+            out.put("gpsAvailable", gpsHardware); out.put("locationEnabled", locationEnabled);
             out.put("permission", fine ? (background ? "background" : "foreground") : "required");
             out.put("running", WorkvueLocationService.running); out.put("pendingCount", 0); call.resolve(out);
         } catch (Exception e) { call.reject("Device secure storage unavailable"); }

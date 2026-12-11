@@ -8,7 +8,7 @@ import { useGpsSettings, useMyDeviceStatus, useMySession, useRefreshGps, type Gp
 import { GEO_ERROR_TEXT, type GeoErrorCode } from "@/lib/geo";
 import { testGps } from "@/lib/gps";
 import { trackingStatus } from "@/lib/tracking-health";
-import { connectNativeGps, hasNativeGps, nativePlatform } from "@/lib/native-gps";
+import { connectNativeGps, getNativeGpsHealth, hasNativeGps, nativeGpsAvailability, nativePlatform, type NativeHealth } from "@/lib/native-gps";
 
 const CATS: [string, string][] = [["field_executive", "Field Executive"], ["wfh", "Work From Home"], ["office", "Office Employee"], ["manager", "Manager"]];
 
@@ -36,11 +36,16 @@ export function useGpsStatus(): "Location tested" | "Disabled" | "Error" | "Not 
 
 function PlatformDeviceStatus({ platform }: { platform: "android" | "ios" }) {
   const me = useMyRoles(); const cfg = useGpsSettings(); const device = useMyDeviceStatus(me.employeeId, platform); const session = useMySession(me.employeeId, true);
-  const [native, setNative] = useState(false);
-  useEffect(() => { setNative(hasNativeGps() && nativePlatform() === platform); }, [platform]);
+  const [native, setNative] = useState(false); const [health, setHealth] = useState<NativeHealth | null>(null);
+  useEffect(() => {
+    const available = hasNativeGps() && nativePlatform() === platform; setNative(available);
+    if (available) void getNativeGpsHealth().then(setHealth).catch(() => setHealth(null));
+  }, [platform]);
+  const availability = native ? nativeGpsAvailability(health) : null;
   const matchingSession = session.data?.source === platform || session.data?.source === "web" ? session.data : undefined;
-  const status = device.isError || session.isError ? "Status unavailable" : me.loading || (me.employeeId && (device.isLoading || session.isLoading)) ? "Checking device…" : trackingStatus(device.data ?? undefined, matchingSession, cfg.data?.settings?.signal_timeout_minutes ?? 15, Date.now());
-  return <div className="flex flex-wrap items-center gap-2 text-xs"><span>{platform === "ios" ? "iPhone GPS" : "Android GPS"}</span><Tag>{status}</Tag>{native && <Button size="sm" variant="outline" onClick={async () => { try { await connectNativeGps(true); await device.refetch(); await session.refetch(); toast.success("Device health updated"); } catch (error) { toast.error(error instanceof Error ? error.message : "Device connection failed"); } }}>Verify device permissions</Button>}</div>;
+  const remoteStatus = device.isError || session.isError ? "Status unavailable" : me.loading || (me.employeeId && (device.isLoading || session.isLoading)) ? "Checking device…" : trackingStatus(device.data ?? undefined, matchingSession, cfg.data?.settings?.signal_timeout_minutes ?? 15, Date.now());
+  const status = availability && availability.label !== "GPS available" ? availability.label : remoteStatus;
+  return <div className="flex flex-wrap items-center gap-2 text-xs"><span>{platform === "ios" ? "iPhone GPS" : "Android GPS"}</span><Tag>{status}</Tag>{native && <Button size="sm" variant="outline" disabled={availability?.usable === false} onClick={async () => { try { await connectNativeGps(true); setHealth(await getNativeGpsHealth()); await device.refetch(); await session.refetch(); toast.success("Device health updated"); } catch (error) { toast.error(error instanceof Error ? error.message : "Device connection failed"); } }}>Verify device permissions</Button>}{availability && <span className="w-full text-muted-foreground">{availability.detail}</span>}</div>;
 }
 export function NativeDeviceStatus() { return <div className="flex flex-wrap gap-3"><PlatformDeviceStatus platform="android" /><PlatformDeviceStatus platform="ios" /></div>; }
 

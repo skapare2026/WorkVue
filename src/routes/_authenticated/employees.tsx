@@ -6,7 +6,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PageHeader, Panel, Sel, Inp, Tag } from "@/components/kit";
 import { EmployeeDialog } from "@/components/employee-dialog";
 import { useEmployeeActions } from "@/hooks/use-employee-actions";
-import { DEPARTMENTS, hr, useHR, type Employee } from "@/lib/hr-store";
+import { DEPARTMENTS, useHR, type Employee } from "@/lib/hr-store";
+import { useMyRoles } from "@/hooks/use-my-roles";
+import { EssAccessManagement } from "@/components/ess-access-management";
 
 export const Route = createFileRoute("/_authenticated/employees")({
   head: () => ({
@@ -22,6 +24,7 @@ export const Route = createFileRoute("/_authenticated/employees")({
 
 function Employees() {
   const st = useHR();
+  const me = useMyRoles();
   const act = useEmployeeActions();
   const [q, setQ] = useState("");
   const [dept, setDept] = useState("All");
@@ -35,10 +38,10 @@ function Employees() {
   return (
     <div className="space-y-5">
       <PageHeader title="Employee Management" desc={`${st.employees.length} employees · ${st.employees.filter((e) => e.status === "Active").length} active`}>
-        <Button onClick={() => setEdit(null)}><Plus /> Add employee</Button>
+        {me.isHR && <Button onClick={() => setEdit(null)}><Plus /> Add employee</Button>}
       </PageHeader>
       <Tabs defaultValue="dir">
-        <TabsList><TabsTrigger value="dir">Directory</TabsTrigger><TabsTrigger value="tree">Hierarchy</TabsTrigger></TabsList>
+        <TabsList><TabsTrigger value="dir">Directory</TabsTrigger><TabsTrigger value="tree">Hierarchy</TabsTrigger>{me.isHR && <TabsTrigger value="ess">ESS Access Management</TabsTrigger>}</TabsList>
         <TabsContent value="dir" className="space-y-4">
           <div className="grid gap-2 sm:grid-cols-[1fr_200px_150px]">
             <div className="relative"><Search className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
@@ -62,8 +65,8 @@ function Employees() {
                     <td className="px-4 py-2.5">{e.employmentType}</td>
                     <td className="px-4 py-2.5"><Tag>{e.status}</Tag></td>
                     <td className="px-4 py-2.5 text-right whitespace-nowrap">
-                      <Button size="icon" variant="ghost" aria-label={`Edit ${e.name}`} onClick={() => setEdit(e)}><Pencil /></Button>
-                      <Button size="icon" variant="ghost" aria-label={`Toggle status ${e.name}`} onClick={() => act.toggleStatus(e)}><Power /></Button>
+                      {me.isHR && <><Button size="icon" variant="ghost" aria-label={`Edit ${e.name}`} onClick={() => setEdit(e)}><Pencil /></Button>
+                      <Button size="icon" variant="ghost" aria-label={`Toggle status ${e.name}`} onClick={() => act.toggleStatus(e)}><Power /></Button></>}
                     </td>
                   </tr>
                 ))}
@@ -73,6 +76,7 @@ function Employees() {
           </Panel>
         </TabsContent>
         <TabsContent value="tree"><Panel><Tree all={st.employees} parent={null} /></Panel></TabsContent>
+        {me.isHR && <TabsContent value="ess"><EssAccessManagement /></TabsContent>}
       </Tabs>
       {edit !== undefined && <EmployeeDialog employee={edit} onClose={() => setEdit(undefined)} />}
     </div>

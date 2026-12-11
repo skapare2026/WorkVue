@@ -10,6 +10,9 @@ case "$MODE" in
     : "${ANDROID_SDK_ROOT:?Android SDK is required on the cloud runner}"
     export ANDROID_SDK_ROOT ANDROID_HOME="$ANDROID_SDK_ROOT"
     if [[ -z "${GOOGLE_SERVICES_JSON_BASE64:-}" && -z "${GOOGLE_SERVICES_JSON:-}" ]]; then
+      for name in GOOGLE_SERVICES_JSON GOOGLE_SERVICES_JSON_BASE64; do
+        if [[ -n "${!name+x}" ]]; then echo "$name is imported but its value is empty" >&2; else echo "$name is not present in this build" >&2; fi
+      done
       echo 'Add GOOGLE_SERVICES_JSON (or GOOGLE_SERVICES_JSON_BASE64) to protected workvue_firebase variables' >&2
       exit 1
     fi

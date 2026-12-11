@@ -15,6 +15,8 @@ workflows:
         script: |
           npm install -g bun@1.3.10
           bun install --frozen-lockfile
+      - name: Preflight Java, Node.js and Android SDK
+        script: bash scripts/cloud-android.sh preflight
       - name: Validate Firebase, build hosted app and synchronize native shell
         script: |
           node --test scripts/validate-android-firebase.test.mjs scripts/cloud-android.test.mjs
@@ -43,6 +45,8 @@ workflows:
         script: |
           npm install -g bun@1.3.10
           bun install --frozen-lockfile
+      - name: Preflight Java, Node.js and Android SDK
+        script: bash scripts/cloud-android.sh preflight
       - name: Validate Firebase, build hosted app and synchronize native shell
         script: |
           node --test scripts/validate-android-firebase.test.mjs scripts/cloud-android.test.mjs

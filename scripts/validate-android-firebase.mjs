@@ -18,11 +18,17 @@ export function validateAndroidFirebase(config) {
   return config;
 }
 
+// Accepts GOOGLE_SERVICES_JSON_BASE64 (Base64) or GOOGLE_SERVICES_JSON (raw JSON or Base64).
+export function decodeFirebaseConfig(env) {
+  const value = (env.GOOGLE_SERVICES_JSON_BASE64 || env.GOOGLE_SERVICES_JSON || '').trim();
+  if (!value) throw new Error('Missing protected Android Firebase configuration (GOOGLE_SERVICES_JSON or GOOGLE_SERVICES_JSON_BASE64)');
+  const text = value.startsWith('{') ? value : Buffer.from(value, 'base64').toString('utf8');
+  return JSON.parse(text);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const encoded = process.env['GOOGLE_SERVICES_JSON_BASE64'];
-    if (!encoded) throw new Error('Missing protected Android Firebase configuration');
-    const config = validateAndroidFirebase(JSON.parse(Buffer.from(encoded, 'base64').toString('utf8')));
+    const config = validateAndroidFirebase(decodeFirebaseConfig(process.env));
     writeFileSync('android/app/google-services.json', JSON.stringify(config, null, 2), { mode: 0o600 });
     console.log('Validated Android Firebase configuration (no private key).');
   } catch (error) {

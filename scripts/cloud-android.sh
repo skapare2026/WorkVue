@@ -9,7 +9,10 @@ case "$MODE" in
     : "${ANDROID_SDK_ROOT:=${ANDROID_HOME:-}}"
     : "${ANDROID_SDK_ROOT:?Android SDK is required on the cloud runner}"
     export ANDROID_SDK_ROOT ANDROID_HOME="$ANDROID_SDK_ROOT"
-    : "${GOOGLE_SERVICES_JSON_BASE64:?Add Android Firebase configuration to protected workvue_firebase variables}"
+    if [[ -z "${GOOGLE_SERVICES_JSON_BASE64:-}" && -z "${GOOGLE_SERVICES_JSON:-}" ]]; then
+      echo 'Add GOOGLE_SERVICES_JSON (or GOOGLE_SERVICES_JSON_BASE64) to protected workvue_firebase variables' >&2
+      exit 1
+    fi
     node scripts/validate-android-firebase.mjs
     sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
     printf 'sdk.dir=%s\n' "$ANDROID_SDK_ROOT" > android/local.properties
